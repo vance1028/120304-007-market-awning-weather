@@ -1,0 +1,140 @@
+{
+  "canopies": [
+    {
+      "id": "a",
+      "rail": "r1",
+      "resolution": "limits",
+      "sector": "front"
+    },
+    {
+      "id": "b",
+      "rail": "r1",
+      "resolution": "stroke",
+      "sector": "front"
+    },
+    {
+      "id": "c",
+      "rail": "r2",
+      "resolution": "limits",
+      "sector": "rear"
+    }
+  ],
+  "meteo": [
+    {
+      "id": "wx1",
+      "covers": [
+        "front"
+      ],
+      "peak": 6,
+      "usable": false,
+      "at": 9
+    },
+    {
+      "id": "wx2",
+      "covers": [
+        "front"
+      ],
+      "peak": 15,
+      "usable": true,
+      "at": 9
+    },
+    {
+      "id": "wx3",
+      "covers": [
+        "rear"
+      ],
+      "peak": 3,
+      "usable": true,
+      "at": 9
+    }
+  ],
+  "guide": {
+    "front": {
+      "limit": 10
+    },
+    "rear": {
+      "limit": 10
+    },
+    "indoor": {
+      "capacity": 2
+    }
+  },
+  "positions": [
+    {
+      "id": "z1",
+      "unit": "a",
+      "boot": "old",
+      "at": 9,
+      "kind": "ack-retract"
+    },
+    {
+      "id": "z2",
+      "unit": "b",
+      "boot": "b1",
+      "at": 10,
+      "kind": "stroke",
+      "span": [
+        40,
+        62
+      ]
+    },
+    {
+      "id": "z3",
+      "unit": "a",
+      "boot": "old",
+      "at": 12,
+      "kind": "end-closed"
+    }
+  ],
+  "desk": [
+    {
+      "id": "ca",
+      "kind": "operating",
+      "stall": "c23",
+      "cover": "a",
+      "canMove": false
+    },
+    {
+      "id": "cb",
+      "kind": "request",
+      "stall": "c25",
+      "cover": "b",
+      "canMove": true
+    },
+    {
+      "id": "cc",
+      "kind": "pending-indoors",
+      "stall": "c31",
+      "units": 1
+    }
+  ],
+  "railGeometry": [
+    {
+      "rail": "r1",
+      "exchange": [
+        45,
+        60
+      ]
+    },
+    {
+      "rail": "r2",
+      "exchange": []
+    }
+  ],
+  "walkthrough": [
+    {
+      "id": "walk-1",
+      "kind": "isolated",
+      "unit": "a",
+      "rail": "r1",
+      "at": 11
+    },
+    {
+      "id": "walk-2",
+      "kind": "parked",
+      "unit": "a",
+      "rail": "r1",
+      "at": 14
+    }
+  ]
+}
