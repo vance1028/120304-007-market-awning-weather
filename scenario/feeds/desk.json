@@ -1,0 +1,24 @@
+{
+  "desk": [
+    {
+      "id": "ca",
+      "kind": "operating",
+      "stall": "c23",
+      "cover": "a",
+      "canMove": false
+    },
+    {
+      "id": "cb",
+      "kind": "request",
+      "stall": "c25",
+      "cover": "b",
+      "canMove": true
+    },
+    {
+      "id": "cc",
+      "kind": "pending-indoors",
+      "stall": "c31",
+      "units": 1
+    }
+  ]
+}

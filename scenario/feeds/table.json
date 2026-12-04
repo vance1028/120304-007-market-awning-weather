@@ -1,0 +1,46 @@
+{
+  "canopies": [
+    {
+      "id": "a",
+      "rail": "r1",
+      "resolution": "limits",
+      "sector": "front"
+    },
+    {
+      "id": "b",
+      "rail": "r1",
+      "resolution": "stroke",
+      "sector": "front"
+    },
+    {
+      "id": "c",
+      "rail": "r2",
+      "resolution": "limits",
+      "sector": "rear"
+    }
+  ],
+  "guide": {
+    "front": {
+      "limit": 10
+    },
+    "rear": {
+      "limit": 10
+    },
+    "indoor": {
+      "capacity": 2
+    }
+  },
+  "railGeometry": [
+    {
+      "rail": "r1",
+      "exchange": [
+        45,
+        60
+      ]
+    },
+    {
+      "rail": "r2",
+      "exchange": []
+    }
+  ]
+}

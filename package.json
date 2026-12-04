@@ -7,6 +7,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "split": "node tools/split-inputs.mjs inputs.json scenario/feeds",
+    "demo": "node sim/run-demo.mjs",
+    "demo:fast": "SIM_TIME_SCALE=0.25 node sim/run-demo.mjs"
   }
 }

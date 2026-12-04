@@ -1,0 +1,2861 @@
+{
+  "mode": "operations-report",
+  "tablePath": "/workspace/inputs.json",
+  "feeds": {
+    "positions": {
+      "stream": "positions",
+      "base": "http://127.0.0.1:34227",
+      "cursor": 5
+    },
+    "meteo": {
+      "stream": "meteo",
+      "base": "http://127.0.0.1:37599",
+      "cursor": 11
+    },
+    "walkthrough": {
+      "stream": "walkthrough",
+      "base": "http://127.0.0.1:46377",
+      "cursor": 3
+    },
+    "desk": {
+      "stream": "desk",
+      "base": "http://127.0.0.1:34587",
+      "cursor": 5
+    },
+    "indoor": {
+      "stream": "indoor",
+      "base": "http://127.0.0.1:34587",
+      "cursor": 2
+    }
+  },
+  "generatedAt": "2026-12-04T03:09:42.324Z",
+  "weather": {
+    "at": 45,
+    "sectors": {
+      "front": {
+        "sector": "front",
+        "status": "safe",
+        "representative": 6,
+        "limit": 10,
+        "sources": [
+          "wx2"
+        ],
+        "used": [
+          "wx2"
+        ],
+        "excluded": [
+          {
+            "id": "wx1",
+            "peak": 6,
+            "usable": false
+          }
+        ],
+        "segmentAt": 45
+      },
+      "rear": {
+        "sector": "rear",
+        "status": "safe",
+        "representative": 3,
+        "limit": 10,
+        "sources": [
+          "wx3"
+        ],
+        "used": [
+          "wx3"
+        ],
+        "excluded": [],
+        "segmentAt": 45
+      }
+    }
+  },
+  "weatherEpisodes": [
+    {
+      "id": "weather-ep-9",
+      "at": 9,
+      "exceed": [
+        "front"
+      ]
+    },
+    {
+      "id": "weather-ep-30",
+      "at": 30,
+      "exceed": [
+        "front"
+      ]
+    }
+  ],
+  "canopies": [
+    {
+      "id": "a",
+      "rail": "r1",
+      "sector": "front",
+      "resolution": "limits",
+      "position": "unknown",
+      "heldSegment": null,
+      "travelSpan": null,
+      "motionActionId": null,
+      "patrolStop": {
+        "eventId": "walk-3",
+        "kind": "stopped",
+        "unit": "a",
+        "rail": "r1",
+        "at": 33,
+        "actionId": "act-retract-a-30",
+        "seenBy": "guard-7",
+        "note": "控制器断链期间现场确认旧棚a实物停稳（a下为ca的大陈列）"
+      },
+      "linkUp": true,
+      "evidence": [
+        "z1",
+        "z3",
+        "p-a-open-ca",
+        "p-a-link-back"
+      ]
+    },
+    {
+      "id": "b",
+      "rail": "r1",
+      "sector": "front",
+      "resolution": "stroke",
+      "position": "retracted",
+      "heldSegment": [
+        40,
+        42
+      ],
+      "travelSpan": [
+        40,
+        42
+      ],
+      "motionActionId": null,
+      "patrolStop": {
+        "eventId": "walk-5",
+        "kind": "retract-complete",
+        "unit": "b",
+        "rail": "r1",
+        "at": 46,
+        "actionId": "act-retract-b-30",
+        "seenBy": "guard-8",
+        "note": "新风况后巡查确认b收回结束"
+      },
+      "linkUp": true,
+      "evidence": [
+        "z2",
+        "p-b-open-cb",
+        "p-b-retract-1"
+      ]
+    },
+    {
+      "id": "c",
+      "rail": "r2",
+      "sector": "rear",
+      "resolution": "limits",
+      "position": "open",
+      "heldSegment": "open-limit",
+      "travelSpan": null,
+      "motionActionId": null,
+      "patrolStop": null,
+      "linkUp": true,
+      "evidence": [
+        "p-c-open-cd"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "act-deploy-b-cb",
+      "unit": "b",
+      "rail": "r1",
+      "direction": "deploy",
+      "segment": [
+        60,
+        62
+      ],
+      "requestId": "cb",
+      "reason": "新展会预留 cb（摊位 c25）分段摆出并保留交换区",
+      "status": "physical-confirmed",
+      "wireId": "wire-act-deploy-b-cb-7ba31ed5",
+      "wireAckedAt": "2026-12-04T03:09:21.505Z",
+      "controllerReceipts": [
+        {
+          "id": "p-b-open-cb",
+          "unit": "b",
+          "boot": "b1",
+          "at": 22,
+          "kind": "stroke",
+          "span": [
+            60,
+            62
+          ],
+          "actionId": "act-deploy-b-cb",
+          "phase": "deployed"
+        }
+      ],
+      "patrolReceipts": [],
+      "physical": {
+        "eventId": "p-b-open-cb",
+        "at": 22,
+        "result": "open",
+        "span": [
+          60,
+          62
+        ]
+      },
+      "patrolRetractEnd": null,
+      "createdAtSeq": 16
+    },
+    {
+      "actionId": "act-deploy-c-cd",
+      "unit": "c",
+      "rail": "r2",
+      "direction": "deploy",
+      "segment": "open-limit",
+      "requestId": "cd",
+      "reason": "新展会预留 cd（摊位 c27）旧棚展开到开放端点",
+      "status": "physical-confirmed",
+      "wireId": "wire-act-deploy-c-cd-b28eaf7b",
+      "wireAckedAt": "2026-12-04T03:09:21.664Z",
+      "controllerReceipts": [
+        {
+          "id": "p-c-open-cd",
+          "unit": "c",
+          "boot": "old",
+          "at": 22,
+          "kind": "end-open",
+          "actionId": "act-deploy-c-cd"
+        }
+      ],
+      "patrolReceipts": [],
+      "physical": {
+        "eventId": "p-c-open-cd",
+        "at": 22,
+        "result": "open",
+        "span": null
+      },
+      "patrolRetractEnd": null,
+      "createdAtSeq": 20
+    },
+    {
+      "actionId": "act-retract-a-30",
+      "unit": "a",
+      "rail": "r1",
+      "direction": "retract",
+      "segment": null,
+      "requestId": null,
+      "reason": "风况 front=exceed(峰值16>限10)，安全收回（在营/迁移承接：ca）",
+      "status": "patrol-confirmed",
+      "wireId": "wire-act-retract-a-30-6464ade0",
+      "wireAckedAt": "2026-12-04T03:09:27.245Z",
+      "controllerReceipts": [],
+      "patrolReceipts": [
+        {
+          "eventId": "walk-3",
+          "kind": "stopped",
+          "unit": "a",
+          "rail": "r1",
+          "at": 33,
+          "actionId": "act-retract-a-30",
+          "seenBy": "guard-7",
+          "note": "控制器断链期间现场确认旧棚a实物停稳（a下为ca的大陈列）"
+        }
+      ],
+      "physical": null,
+      "patrolRetractEnd": {
+        "eventId": "walk-3",
+        "kind": "stopped",
+        "unit": "a",
+        "rail": "r1",
+        "at": 33,
+        "actionId": "act-retract-a-30",
+        "seenBy": "guard-7",
+        "note": "控制器断链期间现场确认旧棚a实物停稳（a下为ca的大陈列）"
+      },
+      "createdAtSeq": 39
+    },
+    {
+      "actionId": "act-retract-b-30",
+      "unit": "b",
+      "rail": "r1",
+      "direction": "retract",
+      "segment": null,
+      "requestId": null,
+      "reason": "风况 front=exceed(峰值16>限10)，安全收回（在营/迁移承接：cb）",
+      "status": "complete",
+      "wireId": "wire-act-retract-b-30-c88cd540",
+      "wireAckedAt": "2026-12-04T03:09:27.247Z",
+      "controllerReceipts": [
+        {
+          "id": "p-b-retract-1",
+          "unit": "b",
+          "boot": "b1",
+          "at": 31,
+          "kind": "stroke",
+          "span": [
+            40,
+            42
+          ],
+          "actionId": "act-retract-b-30",
+          "phase": "retracted"
+        }
+      ],
+      "patrolReceipts": [
+        {
+          "eventId": "walk-5",
+          "kind": "retract-complete",
+          "unit": "b",
+          "rail": "r1",
+          "at": 46,
+          "actionId": "act-retract-b-30",
+          "seenBy": "guard-8",
+          "note": "新风况后巡查确认b收回结束"
+        }
+      ],
+      "physical": {
+        "eventId": "p-b-retract-1",
+        "at": 31,
+        "result": "retracted",
+        "span": [
+          40,
+          42
+        ]
+      },
+      "patrolRetractEnd": {
+        "eventId": "walk-5",
+        "kind": "retract-complete",
+        "unit": "b",
+        "rail": "r1",
+        "at": 46,
+        "actionId": "act-retract-b-30",
+        "seenBy": "guard-8",
+        "note": "新风况后巡查确认b收回结束"
+      },
+      "createdAtSeq": 40
+    }
+  ],
+  "reservations": [
+    {
+      "id": "ca",
+      "stall": "c23",
+      "kind": "operating",
+      "status": "deferred",
+      "canMove": false,
+      "requestedCover": "a",
+      "phase": "outdoor",
+      "plan": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "exchange": [
+          45,
+          60
+        ],
+        "staged": false
+      },
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "actionId": null,
+        "sinceSeq": 25
+      },
+      "lastHeld": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "actionId": null,
+        "sinceSeq": 25,
+        "reason": "weather-exceed"
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "实物到位证据 p-a-open-ca",
+          "evidenceIds": [
+            "p-a-open-ca"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "front 风况 safe；轨 r1 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 25
+      },
+      "pendingBases": {
+        "localAction": {
+          "ok": true,
+          "detail": "实物到位证据 p-a-open-ca",
+          "evidenceIds": [
+            "p-a-open-ca"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+        },
+        "venue": {
+          "ok": false,
+          "detail": "区域 front 风况 exceed（峰值 16，限 10）"
+        },
+        "evaluatedAt": 52
+      },
+      "blockedBy": null,
+      "indoorAdmit": null,
+      "confirmations": []
+    },
+    {
+      "id": "cb",
+      "stall": "c25",
+      "kind": "request",
+      "status": "indoor-admitted",
+      "canMove": true,
+      "requestedCover": "b",
+      "phase": "indoor",
+      "plan": {
+        "type": "indoor"
+      },
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 2,
+        "admitEventId": "adm-cb",
+        "sinceSeq": 60
+      },
+      "lastHeld": {
+        "type": "outdoor",
+        "canopyId": "b",
+        "rail": "r1",
+        "segment": [
+          60,
+          62
+        ],
+        "actionId": "act-deploy-b-cb",
+        "sinceSeq": 35,
+        "reason": "weather-exceed"
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cb（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cb"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-indoor-ok",
+          "evidenceIds": [
+            "desk-cb-indoor-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 2/2（实际 admit 合计 2）"
+        },
+        "evaluatedAt": 60
+      },
+      "pendingBases": {
+        "localAction": {
+          "ok": false,
+          "detail": "等待室内点实际 admit（实物去向）"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-indoor-ok",
+          "evidenceIds": [
+            "desk-cb-indoor-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 2/2（实际 admit 合计 1）"
+        },
+        "evaluatedAt": 57
+      },
+      "blockedBy": null,
+      "indoorAdmit": {
+        "eventId": "adm-cb",
+        "units": 1,
+        "at": 36
+      },
+      "confirmations": [
+        {
+          "id": "desk-cb-ok",
+          "at": 23,
+          "destination": "outdoor",
+          "by": "merchant-c25"
+        },
+        {
+          "id": "desk-cb-indoor-ok",
+          "at": 35,
+          "destination": "indoor",
+          "by": "merchant-c25"
+        }
+      ]
+    },
+    {
+      "id": "cc",
+      "stall": "c31",
+      "kind": "pending-indoors",
+      "status": "indoor-admitted",
+      "canMove": false,
+      "requestedCover": null,
+      "phase": "indoor",
+      "plan": {
+        "type": "indoor"
+      },
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 1,
+        "admitEventId": "adm-cc",
+        "sinceSeq": 29
+      },
+      "lastHeld": null,
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cc（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cc"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 1/2（实际 admit 合计 1）"
+        },
+        "evaluatedAt": 29
+      },
+      "pendingBases": {
+        "localAction": {
+          "ok": false,
+          "detail": "等待室内点实际 admit（实物去向）"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 1/2（实际 admit 合计 0）"
+        },
+        "evaluatedAt": 28
+      },
+      "blockedBy": null,
+      "indoorAdmit": {
+        "eventId": "adm-cc",
+        "units": 1,
+        "at": 21
+      },
+      "confirmations": []
+    },
+    {
+      "id": "cd",
+      "stall": "c27",
+      "kind": "request",
+      "status": "operating",
+      "canMove": true,
+      "requestedCover": "c",
+      "phase": "outdoor",
+      "plan": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "exchange": [],
+        "staged": false,
+        "actionId": "act-deploy-c-cd"
+      },
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "actionId": "act-deploy-c-cd",
+        "sinceSeq": 32
+      },
+      "lastHeld": null,
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-c-open-cd",
+          "evidenceIds": [
+            "p-c-open-cd"
+          ],
+          "actionId": "act-deploy-c-cd"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cd-ok",
+          "evidenceIds": [
+            "desk-cd-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 32
+      },
+      "pendingBases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-c-open-cd",
+          "evidenceIds": [
+            "p-c-open-cd"
+          ],
+          "actionId": "act-deploy-c-cd"
+        },
+        "merchant": {
+          "ok": false,
+          "detail": "等待商户确认移动/接受分段"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 31
+      },
+      "blockedBy": null,
+      "indoorAdmit": null,
+      "confirmations": [
+        {
+          "id": "desk-cd-ok",
+          "at": 22.5,
+          "destination": "outdoor",
+          "by": "merchant-c27"
+        }
+      ]
+    },
+    {
+      "id": "ce",
+      "stall": "c24",
+      "kind": "request",
+      "status": "queued",
+      "canMove": true,
+      "requestedCover": "a",
+      "phase": "outdoor",
+      "plan": null,
+      "placement": null,
+      "lastHeld": null,
+      "bases": null,
+      "pendingBases": null,
+      "blockedBy": {
+        "canopyId": "a",
+        "heldBy": "ca",
+        "segment": "open-limit"
+      },
+      "indoorAdmit": null,
+      "confirmations": []
+    }
+  ],
+  "indoor": {
+    "capacity": 2,
+    "occupancy": 2,
+    "admits": [
+      {
+        "id": "adm-cc",
+        "kind": "admit",
+        "requestId": "cc",
+        "stall": "c31",
+        "units": 1,
+        "at": 21
+      },
+      {
+        "id": "adm-cb",
+        "kind": "admit",
+        "requestId": "cb",
+        "stall": "c25",
+        "units": 1,
+        "at": 36
+      }
+    ]
+  },
+  "patrolMatches": [
+    {
+      "eventId": "walk-1",
+      "kind": "isolated",
+      "unit": "a",
+      "rail": "r1",
+      "at": 11,
+      "actionId": null,
+      "seenBy": null,
+      "note": null
+    },
+    {
+      "eventId": "walk-2",
+      "kind": "parked",
+      "unit": "a",
+      "rail": "r1",
+      "at": 14,
+      "actionId": null,
+      "seenBy": null,
+      "note": null
+    },
+    {
+      "eventId": "walk-3",
+      "kind": "stopped",
+      "unit": "a",
+      "rail": "r1",
+      "at": 33,
+      "actionId": "act-retract-a-30",
+      "seenBy": "guard-7",
+      "note": "控制器断链期间现场确认旧棚a实物停稳（a下为ca的大陈列）"
+    },
+    {
+      "eventId": "walk-5",
+      "kind": "retract-complete",
+      "unit": "b",
+      "rail": "r1",
+      "at": 46,
+      "actionId": "act-retract-b-30",
+      "seenBy": "guard-8",
+      "note": "新风况后巡查确认b收回结束"
+    }
+  ],
+  "rejectedReceipts": [
+    {
+      "stream": "walkthrough",
+      "event": {
+        "id": "walk-4",
+        "kind": "parked",
+        "unit": "b",
+        "rail": "r1",
+        "at": 33.5,
+        "actionId": "act-retract-a-30",
+        "seenBy": "guard-7",
+        "note": "所见装置为b"
+      },
+      "reason": "unit-mismatch: 巡查看到 b，但原动作 act-retract-a-30 属于 a"
+    }
+  ],
+  "feedLinks": {
+    "positions": {
+      "up": true,
+      "detail": "轮询恢复",
+      "at": "2026-12-04T03:09:35.267Z"
+    },
+    "meteo": {
+      "up": true,
+      "detail": "已连接",
+      "at": "2026-12-04T03:09:20.266Z"
+    },
+    "walkthrough": {
+      "up": true,
+      "detail": "已连接",
+      "at": "2026-12-04T03:09:20.266Z"
+    },
+    "desk": {
+      "up": true,
+      "detail": "已连接",
+      "at": "2026-12-04T03:09:20.266Z"
+    },
+    "indoor": {
+      "up": true,
+      "detail": "已连接",
+      "at": "2026-12-04T03:09:20.267Z"
+    }
+  },
+  "recovery": {
+    "r1": {
+      "rail": "r1",
+      "ready": true,
+      "allRetractActionsDone": true,
+      "allSafeWeather": true,
+      "newPatrolRetractEnd": true,
+      "weatherAt": 45,
+      "actions": [
+        {
+          "actionId": "act-retract-a-30",
+          "unit": "a",
+          "status": "patrol-confirmed",
+          "physical": null,
+          "patrol": [
+            "walk-3"
+          ]
+        },
+        {
+          "actionId": "act-retract-b-30",
+          "unit": "b",
+          "status": "complete",
+          "physical": "p-b-retract-1",
+          "patrol": [
+            "walk-5"
+          ]
+        }
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "name": "storm-assessed",
+      "seq": 9,
+      "at": 9,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "weather": {
+        "front": {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 15,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 9
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 9
+        }
+      },
+      "stormSectors": [
+        "front"
+      ],
+      "operableNow": [],
+      "placementsNow": []
+    },
+    {
+      "name": "commit-ca",
+      "seq": 26,
+      "at": 20,
+      "ts": "2026-12-04T03:09:21.971Z",
+      "requestId": "ca",
+      "phase": "outdoor",
+      "status": "operating",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "actionId": null,
+        "sinceSeq": 25
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "实物到位证据 p-a-open-ca",
+          "evidenceIds": [
+            "p-a-open-ca"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "front 风况 safe；轨 r1 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 25
+      }
+    },
+    {
+      "name": "commit-cc",
+      "seq": 30,
+      "at": 20,
+      "ts": "2026-12-04T03:09:22.901Z",
+      "requestId": "cc",
+      "phase": "indoor",
+      "status": "indoor-admitted",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 1,
+        "admitEventId": "adm-cc",
+        "sinceSeq": 29
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cc（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cc"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 1/2（实际 admit 合计 1）"
+        },
+        "evaluatedAt": 29
+      }
+    },
+    {
+      "name": "commit-cd",
+      "seq": 33,
+      "at": 20,
+      "ts": "2026-12-04T03:09:23.213Z",
+      "requestId": "cd",
+      "phase": "outdoor",
+      "status": "operating",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "actionId": "act-deploy-c-cd",
+        "sinceSeq": 32
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-c-open-cd",
+          "evidenceIds": [
+            "p-c-open-cd"
+          ],
+          "actionId": "act-deploy-c-cd"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cd-ok",
+          "evidenceIds": [
+            "desk-cd-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 32
+      }
+    },
+    {
+      "name": "commit-cb",
+      "seq": 36,
+      "at": 20,
+      "ts": "2026-12-04T03:09:24.769Z",
+      "requestId": "cb",
+      "phase": "outdoor",
+      "status": "operating",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "b",
+        "rail": "r1",
+        "segment": [
+          60,
+          62
+        ],
+        "actionId": "act-deploy-b-cb",
+        "sinceSeq": 35
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-b-open-cb",
+          "evidenceIds": [
+            "p-b-open-cb"
+          ],
+          "actionId": "act-deploy-b-cb"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-ok",
+          "evidenceIds": [
+            "desk-cb-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "front 风况 safe；轨 r1 分段 [60,62] 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 35
+      }
+    },
+    {
+      "name": "storm-assessed",
+      "seq": 38,
+      "at": 30,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "weather": {
+        "front": {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 16,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 5,
+              "usable": false
+            }
+          ],
+          "segmentAt": 30
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 4,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 30
+        }
+      },
+      "stormSectors": [
+        "front"
+      ],
+      "operableNow": [
+        "c"
+      ],
+      "placementsNow": [
+        {
+          "requestId": "ca",
+          "stall": "c23",
+          "status": "operating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "actionId": null,
+            "sinceSeq": 25
+          },
+          "lastHeld": null
+        },
+        {
+          "requestId": "cb",
+          "stall": "c25",
+          "status": "operating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "b",
+            "rail": "r1",
+            "segment": [
+              60,
+              62
+            ],
+            "actionId": "act-deploy-b-cb",
+            "sinceSeq": 35
+          },
+          "lastHeld": null
+        },
+        {
+          "requestId": "cc",
+          "stall": "c31",
+          "status": "indoor-admitted",
+          "placement": {
+            "type": "indoor",
+            "capacity": 2,
+            "occupancy": 1,
+            "admitEventId": "adm-cc",
+            "sinceSeq": 29
+          },
+          "lastHeld": null
+        },
+        {
+          "requestId": "cd",
+          "stall": "c27",
+          "status": "operating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "c",
+            "rail": "r2",
+            "segment": "open-limit",
+            "actionId": "act-deploy-c-cd",
+            "sinceSeq": 32
+          },
+          "lastHeld": null
+        }
+      ]
+    },
+    {
+      "name": "controller-link-down",
+      "seq": 49,
+      "at": 30,
+      "ts": "2026-12-04T03:09:29.254Z",
+      "controllerLinkUp": false,
+      "placements": [
+        {
+          "requestId": "ca",
+          "stall": "c23",
+          "status": "relocating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "actionId": null,
+            "sinceSeq": 25
+          },
+          "lastHeld": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "actionId": null,
+            "sinceSeq": 25,
+            "reason": "weather-exceed"
+          }
+        },
+        {
+          "requestId": "cb",
+          "stall": "c25",
+          "status": "relocating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "b",
+            "rail": "r1",
+            "segment": [
+              60,
+              62
+            ],
+            "actionId": "act-deploy-b-cb",
+            "sinceSeq": 35
+          },
+          "lastHeld": {
+            "type": "outdoor",
+            "canopyId": "b",
+            "rail": "r1",
+            "segment": [
+              60,
+              62
+            ],
+            "actionId": "act-deploy-b-cb",
+            "sinceSeq": 35,
+            "reason": "weather-exceed"
+          }
+        },
+        {
+          "requestId": "cc",
+          "stall": "c31",
+          "status": "indoor-admitted",
+          "placement": {
+            "type": "indoor",
+            "capacity": 2,
+            "occupancy": 1,
+            "admitEventId": "adm-cc",
+            "sinceSeq": 29
+          },
+          "lastHeld": null
+        },
+        {
+          "requestId": "cd",
+          "stall": "c27",
+          "status": "operating",
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "c",
+            "rail": "r2",
+            "segment": "open-limit",
+            "actionId": "act-deploy-c-cd",
+            "sinceSeq": 32
+          },
+          "lastHeld": null
+        }
+      ],
+      "reservations": [
+        {
+          "id": "ca",
+          "stall": "c23",
+          "kind": "operating",
+          "status": "relocating",
+          "canMove": false,
+          "requestedCover": "a",
+          "phase": "outdoor",
+          "plan": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "exchange": [
+              45,
+              60
+            ],
+            "staged": false
+          },
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "actionId": null,
+            "sinceSeq": 25
+          },
+          "lastHeld": {
+            "type": "outdoor",
+            "canopyId": "a",
+            "rail": "r1",
+            "segment": "open-limit",
+            "actionId": null,
+            "sinceSeq": 25,
+            "reason": "weather-exceed"
+          },
+          "bases": {
+            "localAction": {
+              "ok": true,
+              "detail": "实物到位证据 p-a-open-ca",
+              "evidenceIds": [
+                "p-a-open-ca"
+              ]
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+            },
+            "venue": {
+              "ok": true,
+              "detail": "front 风况 safe；轨 r1 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+            },
+            "evaluatedAt": 25
+          },
+          "pendingBases": {
+            "localAction": {
+              "ok": true,
+              "detail": "实物到位证据 p-a-open-ca",
+              "evidenceIds": [
+                "p-a-open-ca"
+              ]
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+            },
+            "venue": {
+              "ok": false,
+              "detail": "区域 front 风况 exceed（峰值 16，限 10）"
+            },
+            "evaluatedAt": 48
+          },
+          "blockedBy": null,
+          "indoorAdmit": null,
+          "confirmations": []
+        },
+        {
+          "id": "cb",
+          "stall": "c25",
+          "kind": "request",
+          "status": "relocating",
+          "canMove": true,
+          "requestedCover": "b",
+          "phase": "indoor",
+          "plan": {
+            "type": "indoor"
+          },
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "b",
+            "rail": "r1",
+            "segment": [
+              60,
+              62
+            ],
+            "actionId": "act-deploy-b-cb",
+            "sinceSeq": 35
+          },
+          "lastHeld": {
+            "type": "outdoor",
+            "canopyId": "b",
+            "rail": "r1",
+            "segment": [
+              60,
+              62
+            ],
+            "actionId": "act-deploy-b-cb",
+            "sinceSeq": 35,
+            "reason": "weather-exceed"
+          },
+          "bases": {
+            "localAction": {
+              "ok": true,
+              "detail": "控制器实物回执 p-b-open-cb",
+              "evidenceIds": [
+                "p-b-open-cb"
+              ],
+              "actionId": "act-deploy-b-cb"
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "商户确认 desk-cb-ok",
+              "evidenceIds": [
+                "desk-cb-ok"
+              ]
+            },
+            "venue": {
+              "ok": true,
+              "detail": "front 风况 safe；轨 r1 分段 [60,62] 可用，交换区已为共轨对棚保留"
+            },
+            "evaluatedAt": 35
+          },
+          "pendingBases": {
+            "localAction": {
+              "ok": false,
+              "detail": "等待室内点实际 admit（实物去向）"
+            },
+            "merchant": {
+              "ok": false,
+              "detail": "等待商户确认换到室内"
+            },
+            "venue": {
+              "ok": true,
+              "detail": "室内容量 2/2（实际 admit 合计 1）"
+            },
+            "evaluatedAt": 48
+          },
+          "blockedBy": null,
+          "indoorAdmit": null,
+          "confirmations": [
+            {
+              "id": "desk-cb-ok",
+              "at": 23,
+              "destination": "outdoor",
+              "by": "merchant-c25"
+            }
+          ]
+        },
+        {
+          "id": "cc",
+          "stall": "c31",
+          "kind": "pending-indoors",
+          "status": "indoor-admitted",
+          "canMove": false,
+          "requestedCover": null,
+          "phase": "indoor",
+          "plan": {
+            "type": "indoor"
+          },
+          "placement": {
+            "type": "indoor",
+            "capacity": 2,
+            "occupancy": 1,
+            "admitEventId": "adm-cc",
+            "sinceSeq": 29
+          },
+          "lastHeld": null,
+          "bases": {
+            "localAction": {
+              "ok": true,
+              "detail": "场馆实际 admit adm-cc（实物到达室内点）",
+              "evidenceIds": [
+                "adm-cc"
+              ]
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+            },
+            "venue": {
+              "ok": true,
+              "detail": "室内容量 1/2（实际 admit 合计 1）"
+            },
+            "evaluatedAt": 29
+          },
+          "pendingBases": {
+            "localAction": {
+              "ok": false,
+              "detail": "等待室内点实际 admit（实物去向）"
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+            },
+            "venue": {
+              "ok": true,
+              "detail": "室内容量 1/2（实际 admit 合计 0）"
+            },
+            "evaluatedAt": 28
+          },
+          "blockedBy": null,
+          "indoorAdmit": {
+            "eventId": "adm-cc",
+            "units": 1,
+            "at": 21
+          },
+          "confirmations": []
+        },
+        {
+          "id": "cd",
+          "stall": "c27",
+          "kind": "request",
+          "status": "operating",
+          "canMove": true,
+          "requestedCover": "c",
+          "phase": "outdoor",
+          "plan": {
+            "type": "outdoor",
+            "canopyId": "c",
+            "rail": "r2",
+            "segment": "open-limit",
+            "exchange": [],
+            "staged": false,
+            "actionId": "act-deploy-c-cd"
+          },
+          "placement": {
+            "type": "outdoor",
+            "canopyId": "c",
+            "rail": "r2",
+            "segment": "open-limit",
+            "actionId": "act-deploy-c-cd",
+            "sinceSeq": 32
+          },
+          "lastHeld": null,
+          "bases": {
+            "localAction": {
+              "ok": true,
+              "detail": "控制器实物回执 p-c-open-cd",
+              "evidenceIds": [
+                "p-c-open-cd"
+              ],
+              "actionId": "act-deploy-c-cd"
+            },
+            "merchant": {
+              "ok": true,
+              "detail": "商户确认 desk-cd-ok",
+              "evidenceIds": [
+                "desk-cd-ok"
+              ]
+            },
+            "venue": {
+              "ok": true,
+              "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+            },
+            "evaluatedAt": 32
+          },
+          "pendingBases": {
+            "localAction": {
+              "ok": true,
+              "detail": "控制器实物回执 p-c-open-cd",
+              "evidenceIds": [
+                "p-c-open-cd"
+              ],
+              "actionId": "act-deploy-c-cd"
+            },
+            "merchant": {
+              "ok": false,
+              "detail": "等待商户确认移动/接受分段"
+            },
+            "venue": {
+              "ok": true,
+              "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+            },
+            "evaluatedAt": 31
+          },
+          "blockedBy": null,
+          "indoorAdmit": null,
+          "confirmations": [
+            {
+              "id": "desk-cd-ok",
+              "at": 22.5,
+              "destination": "outdoor",
+              "by": "merchant-c27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "protected-display-deferred",
+      "seq": 53,
+      "at": 30,
+      "ts": "2026-12-04T03:09:30.805Z",
+      "requestId": "ca",
+      "stall": "c23",
+      "canopyId": "a",
+      "segment": "open-limit",
+      "actionId": "act-retract-a-30"
+    },
+    {
+      "name": "controller-link-restored",
+      "seq": 58,
+      "at": 34,
+      "ts": "2026-12-04T03:09:35.267Z",
+      "controllerLinkUp": true
+    },
+    {
+      "name": "commit-cb",
+      "seq": 61,
+      "at": 34,
+      "ts": "2026-12-04T03:09:35.268Z",
+      "requestId": "cb",
+      "phase": "indoor",
+      "status": "indoor-admitted",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 2,
+        "admitEventId": "adm-cb",
+        "sinceSeq": 60
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cb（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cb"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-indoor-ok",
+          "evidenceIds": [
+            "desk-cb-indoor-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 2/2（实际 admit 合计 2）"
+        },
+        "evaluatedAt": 60
+      }
+    },
+    {
+      "name": "waitlist-blocked",
+      "seq": 67,
+      "at": 45,
+      "ts": "2026-12-04T03:09:38.184Z",
+      "requestId": "ce",
+      "blockedBy": "ca",
+      "canopy": "a",
+      "segment": "open-limit"
+    },
+    {
+      "name": "recovery-ready",
+      "seq": 70,
+      "at": 45,
+      "ts": "2026-12-04T03:09:39.265Z",
+      "rail": "r1",
+      "recovery": {
+        "rail": "r1",
+        "ready": true,
+        "allRetractActionsDone": true,
+        "allSafeWeather": true,
+        "newPatrolRetractEnd": true,
+        "weatherAt": 45,
+        "actions": [
+          {
+            "actionId": "act-retract-a-30",
+            "unit": "a",
+            "status": "patrol-confirmed",
+            "physical": null,
+            "patrol": [
+              "walk-3"
+            ]
+          },
+          {
+            "actionId": "act-retract-b-30",
+            "unit": "b",
+            "status": "complete",
+            "physical": "p-b-retract-1",
+            "patrol": [
+              "walk-5"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "controller-ack",
+      "message": "棚 a 控制器 ack-retract（z1）：仅收讫，位置仍需限位/行程证据",
+      "eventId": "z1",
+      "actionId": null
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "stroke-capability",
+      "message": "新棚 b 行程范围报告 [40,62]（z2）：登记能力刻度，不作当前到位结论",
+      "eventId": "z2",
+      "span": [
+        40,
+        62
+      ]
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "limit-closed",
+      "message": "旧棚 a 限位开关报 closed（z3）：确认真实到达收回端点",
+      "eventId": "z3",
+      "actionId": null
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "patrol-confirmed",
+      "message": "巡查岗 ? 确认装置 a 实物停稳（walk-1），登记现场状态",
+      "eventId": "walk-1",
+      "kind": "isolated",
+      "unit": "a",
+      "rail": "r1",
+      "at": 11,
+      "actionId": null,
+      "seenBy": null,
+      "note": null
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "patrol-confirmed",
+      "message": "巡查岗 ? 确认装置 a 已收回停稳（walk-2），登记现场状态",
+      "eventId": "walk-2",
+      "kind": "parked",
+      "unit": "a",
+      "rail": "r1",
+      "at": 14,
+      "actionId": null,
+      "seenBy": null,
+      "note": null
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "desk-intake",
+      "message": "营业来件登记：ca（operating，摊位 c23，棚 a，1 单元，可迁移=false）",
+      "requestId": "ca",
+      "kind": "operating",
+      "stall": "c23",
+      "cover": "a",
+      "canMove": false
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "desk-intake",
+      "message": "营业来件登记：cb（request，摊位 c25，棚 b，1 单元，可迁移=true）",
+      "requestId": "cb",
+      "kind": "request",
+      "stall": "c25",
+      "cover": "b",
+      "canMove": true
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-04T03:09:20.225Z",
+      "code": "desk-intake",
+      "message": "营业来件登记：cc（pending-indoors，摊位 c31，1 单元，可迁移=false）",
+      "requestId": "cc",
+      "kind": "pending-indoors",
+      "stall": "c31",
+      "cover": null,
+      "canMove": false
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "weather-assessed",
+      "message": "新风况时段 at=9：front=exceed(峰值15/限10 可信来源wx2)；rear=safe(峰值3/限10 可信来源wx3)",
+      "at": 9,
+      "sectors": {
+        "front": {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 15,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 9
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 9
+        }
+      },
+      "changes": [
+        {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 15,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 9,
+          "changed": true
+        },
+        {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 9,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "checkpoint",
+      "message": "检查点 storm-assessed",
+      "checkpoint": "storm-assessed"
+    },
+    {
+      "seq": 11,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "waiting-weather",
+      "message": "请求 ca 指定棚 a 暂不可展开：weather-exceed；保留室外意图，按新可信风况再分配（不凭后台命令提前承接）",
+      "requestId": "ca",
+      "reason": "weather-exceed"
+    },
+    {
+      "seq": 12,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "waiting-weather",
+      "message": "请求 cb 指定棚 b 暂不可展开：weather-exceed；保留室外意图，按新可信风况再分配（不凭后台命令提前承接）",
+      "requestId": "cb",
+      "reason": "weather-exceed"
+    },
+    {
+      "seq": 13,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "plan-indoor",
+      "message": "请求 cc（摊位 c31，1 单元）方案：室内避雨点（容量以实际 admit 为准）",
+      "requestId": "cc"
+    },
+    {
+      "seq": 14,
+      "ts": "2026-12-04T03:09:20.226Z",
+      "code": "history-seeded",
+      "message": "已装载物业设备表与历史来件：棚 a/b/c；基线风况 front=exceed(15)，rear=safe(3)",
+      "weather": {
+        "front": {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 15,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 9
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 9
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "ts": "2026-12-04T03:09:21.501Z",
+      "code": "weather-assessed",
+      "message": "新风况时段 at=20：front=safe(峰值7/限10 可信来源wx2)；rear=safe(峰值2/限10 可信来源wx3)",
+      "at": 20,
+      "sectors": {
+        "front": {
+          "sector": "front",
+          "status": "safe",
+          "representative": 7,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 4,
+              "usable": false
+            }
+          ],
+          "segmentAt": 20
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 2,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 20
+        }
+      },
+      "changes": [
+        {
+          "sector": "front",
+          "status": "safe",
+          "representative": 7,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 4,
+              "usable": false
+            }
+          ],
+          "segmentAt": 20,
+          "changed": true
+        },
+        {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 2,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 20,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": "2026-12-04T03:09:21.501Z",
+      "code": "verify-operating",
+      "message": "在营记录 ca（摊位 c23）核验棚 a 当前真实位置与分段 \"open-limit\"",
+      "requestId": "ca"
+    },
+    {
+      "seq": 17,
+      "ts": "2026-12-04T03:09:21.502Z",
+      "code": "action-issued",
+      "message": "下发展开动作 act-deploy-b-cb（棚 b 分段 [60,62]）",
+      "actionId": "act-deploy-b-cb",
+      "unit": "b",
+      "direction": "deploy",
+      "segment": [
+        60,
+        62
+      ],
+      "requestId": "cb",
+      "reason": "新展会预留 cb（摊位 c25）分段摆出并保留交换区"
+    },
+    {
+      "seq": 18,
+      "ts": "2026-12-04T03:09:21.502Z",
+      "code": "plan-outdoor",
+      "message": "请求 cb 方案：棚 b/轨 r1/可用分段 [60,62]（分段摆出；交换区 [45,60] 保留给共轨对棚）",
+      "requestId": "cb",
+      "plan": {
+        "type": "outdoor",
+        "canopyId": "b",
+        "rail": "r1",
+        "segment": [
+          60,
+          62
+        ],
+        "exchange": [
+          45,
+          60
+        ],
+        "staged": true,
+        "actionId": "act-deploy-b-cb"
+      }
+    },
+    {
+      "seq": 19,
+      "ts": "2026-12-04T03:09:21.505Z",
+      "code": "wire-acked",
+      "message": "控制器传输收讫 wire-act-deploy-b-cb-7ba31ed5 <- 动作 act-deploy-b-cb（仅传输收讫，不代表到位）",
+      "actionId": "act-deploy-b-cb",
+      "wireId": "wire-act-deploy-b-cb-7ba31ed5"
+    },
+    {
+      "seq": 20,
+      "ts": "2026-12-04T03:09:21.661Z",
+      "code": "desk-intake",
+      "message": "营业来件登记：cd（request，摊位 c27，棚 c，1 单元，可迁移=true）",
+      "requestId": "cd",
+      "kind": "request",
+      "stall": "c27",
+      "cover": "c",
+      "canMove": true
+    },
+    {
+      "seq": 21,
+      "ts": "2026-12-04T03:09:21.662Z",
+      "code": "action-issued",
+      "message": "下发展开动作 act-deploy-c-cd（棚 c 分段 \"open-limit\"）",
+      "actionId": "act-deploy-c-cd",
+      "unit": "c",
+      "direction": "deploy",
+      "segment": "open-limit",
+      "requestId": "cd",
+      "reason": "新展会预留 cd（摊位 c27）旧棚展开到开放端点"
+    },
+    {
+      "seq": 22,
+      "ts": "2026-12-04T03:09:21.662Z",
+      "code": "plan-outdoor",
+      "message": "请求 cd 方案：棚 c/轨 r2/可用分段 \"open-limit\"",
+      "requestId": "cd",
+      "plan": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "exchange": [],
+        "staged": false,
+        "actionId": "act-deploy-c-cd"
+      }
+    },
+    {
+      "seq": 23,
+      "ts": "2026-12-04T03:09:21.664Z",
+      "code": "wire-acked",
+      "message": "控制器传输收讫 wire-act-deploy-c-cd-b28eaf7b <- 动作 act-deploy-c-cd（仅传输收讫，不代表到位）",
+      "actionId": "act-deploy-c-cd",
+      "wireId": "wire-act-deploy-c-cd-b28eaf7b"
+    },
+    {
+      "seq": 24,
+      "ts": "2026-12-04T03:09:21.971Z",
+      "code": "stroke-report",
+      "message": "新棚 b 行程报告 [60,62]（p-b-open-cb，关联 act-deploy-b-cb，阶段 deployed）",
+      "eventId": "p-b-open-cb",
+      "actionId": "act-deploy-b-cb",
+      "span": [
+        60,
+        62
+      ],
+      "phase": "deployed"
+    },
+    {
+      "seq": 25,
+      "ts": "2026-12-04T03:09:21.971Z",
+      "code": "limit-open",
+      "message": "旧棚 a 限位开关报 opened（p-a-open-ca）：确认真实到达打开端点",
+      "eventId": "p-a-open-ca",
+      "actionId": null
+    },
+    {
+      "seq": 26,
+      "ts": "2026-12-04T03:09:21.971Z",
+      "code": "reservation-committed",
+      "message": "★ 预留提交 ca（摊位 c23）-> 棚 a / 分段 \"open-limit\"；三方面依据齐备 —— 本地动作：实物到位证据 p-a-open-ca；商户确认：desk 记录已营业（商户已在展示，陈列位置受保护）；新馆/轨位：front 风况 safe；轨 r1 分段 \"open-limit\" 可用，交换区已为共轨对棚保留",
+      "requestId": "ca",
+      "phase": "outdoor",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "actionId": null,
+        "sinceSeq": 25
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "实物到位证据 p-a-open-ca",
+          "evidenceIds": [
+            "p-a-open-ca"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 记录已营业（商户已在展示，陈列位置受保护）"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "front 风况 safe；轨 r1 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 25
+      }
+    },
+    {
+      "seq": 27,
+      "ts": "2026-12-04T03:09:21.971Z",
+      "code": "checkpoint",
+      "message": "检查点 commit-ca",
+      "checkpoint": "commit-ca"
+    },
+    {
+      "seq": 28,
+      "ts": "2026-12-04T03:09:22.127Z",
+      "code": "limit-open",
+      "message": "旧棚 c 限位开关报 opened（p-c-open-cd）：确认真实到达打开端点",
+      "eventId": "p-c-open-cd",
+      "actionId": "act-deploy-c-cd"
+    },
+    {
+      "seq": 29,
+      "ts": "2026-12-04T03:09:22.901Z",
+      "code": "indoor-admit",
+      "message": "室内避雨点实际 admit：摊位 c31 / 请求 cc，1 单元（adm-cc）；容量以实际 admit 计",
+      "eventId": "adm-cc",
+      "requestId": "cc",
+      "units": 1,
+      "occupancy": 1
+    },
+    {
+      "seq": 30,
+      "ts": "2026-12-04T03:09:22.901Z",
+      "code": "reservation-committed",
+      "message": "★ 预留提交 cc（摊位 c31）-> 室内点（实际占用 1/2）；三方面依据齐备 —— 本地动作：场馆实际 admit adm-cc（实物到达室内点）；商户确认：desk 已记录运营安排（pending-indoors），以实际 admit 为去向；新馆/轨位：室内容量 1/2（实际 admit 合计 1）",
+      "requestId": "cc",
+      "phase": "indoor",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 1,
+        "admitEventId": "adm-cc",
+        "sinceSeq": 29
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cc（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cc"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "desk 已记录运营安排（pending-indoors），以实际 admit 为去向"
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 1/2（实际 admit 合计 1）"
+        },
+        "evaluatedAt": 29
+      }
+    },
+    {
+      "seq": 31,
+      "ts": "2026-12-04T03:09:22.901Z",
+      "code": "checkpoint",
+      "message": "检查点 commit-cc",
+      "checkpoint": "commit-cc"
+    },
+    {
+      "seq": 32,
+      "ts": "2026-12-04T03:09:23.213Z",
+      "code": "merchant-confirmed",
+      "message": "商户 merchant-c27 已确认移动（desk-cd-ok）",
+      "requestId": "cd",
+      "destination": null,
+      "eventId": "desk-cd-ok"
+    },
+    {
+      "seq": 33,
+      "ts": "2026-12-04T03:09:23.213Z",
+      "code": "reservation-committed",
+      "message": "★ 预留提交 cd（摊位 c27）-> 棚 c / 分段 \"open-limit\"；三方面依据齐备 —— 本地动作：控制器实物回执 p-c-open-cd；商户确认：商户确认 desk-cd-ok；新馆/轨位：rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留",
+      "requestId": "cd",
+      "phase": "outdoor",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "actionId": "act-deploy-c-cd",
+        "sinceSeq": 32
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-c-open-cd",
+          "evidenceIds": [
+            "p-c-open-cd"
+          ],
+          "actionId": "act-deploy-c-cd"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cd-ok",
+          "evidenceIds": [
+            "desk-cd-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "rear 风况 safe；轨 r2 分段 \"open-limit\" 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 32
+      }
+    },
+    {
+      "seq": 34,
+      "ts": "2026-12-04T03:09:23.213Z",
+      "code": "checkpoint",
+      "message": "检查点 commit-cd",
+      "checkpoint": "commit-cd"
+    },
+    {
+      "seq": 35,
+      "ts": "2026-12-04T03:09:24.769Z",
+      "code": "merchant-confirmed",
+      "message": "商户 merchant-c25 已确认移动（desk-cb-ok）",
+      "requestId": "cb",
+      "destination": null,
+      "eventId": "desk-cb-ok"
+    },
+    {
+      "seq": 36,
+      "ts": "2026-12-04T03:09:24.769Z",
+      "code": "reservation-committed",
+      "message": "★ 预留提交 cb（摊位 c25）-> 棚 b / 分段 [60,62]；三方面依据齐备 —— 本地动作：控制器实物回执 p-b-open-cb；商户确认：商户确认 desk-cb-ok；新馆/轨位：front 风况 safe；轨 r1 分段 [60,62] 可用，交换区已为共轨对棚保留",
+      "requestId": "cb",
+      "phase": "outdoor",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "b",
+        "rail": "r1",
+        "segment": [
+          60,
+          62
+        ],
+        "actionId": "act-deploy-b-cb",
+        "sinceSeq": 35
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "控制器实物回执 p-b-open-cb",
+          "evidenceIds": [
+            "p-b-open-cb"
+          ],
+          "actionId": "act-deploy-b-cb"
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-ok",
+          "evidenceIds": [
+            "desk-cb-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "front 风况 safe；轨 r1 分段 [60,62] 可用，交换区已为共轨对棚保留"
+        },
+        "evaluatedAt": 35
+      }
+    },
+    {
+      "seq": 37,
+      "ts": "2026-12-04T03:09:24.769Z",
+      "code": "checkpoint",
+      "message": "检查点 commit-cb",
+      "checkpoint": "commit-cb"
+    },
+    {
+      "seq": 38,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "weather-assessed",
+      "message": "新风况时段 at=30：front=exceed(峰值16/限10 可信来源wx2)；rear=safe(峰值4/限10 可信来源wx3)",
+      "at": 30,
+      "sectors": {
+        "front": {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 16,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 5,
+              "usable": false
+            }
+          ],
+          "segmentAt": 30
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 4,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 30
+        }
+      },
+      "changes": [
+        {
+          "sector": "front",
+          "status": "exceed",
+          "representative": 16,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 5,
+              "usable": false
+            }
+          ],
+          "segmentAt": 30,
+          "changed": true
+        },
+        {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 4,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 30,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "checkpoint",
+      "message": "检查点 storm-assessed",
+      "checkpoint": "storm-assessed"
+    },
+    {
+      "seq": 40,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "action-issued",
+      "message": "下发收回动作 act-retract-a-30（棚 a）",
+      "actionId": "act-retract-a-30",
+      "unit": "a",
+      "direction": "retract",
+      "segment": null,
+      "requestId": null,
+      "reason": "风况 front=exceed(峰值16>限10)，安全收回（在营/迁移承接：ca）"
+    },
+    {
+      "seq": 41,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "action-issued",
+      "message": "下发收回动作 act-retract-b-30（棚 b）",
+      "actionId": "act-retract-b-30",
+      "unit": "b",
+      "direction": "retract",
+      "segment": null,
+      "requestId": null,
+      "reason": "风况 front=exceed(峰值16>限10)，安全收回（在营/迁移承接：cb）"
+    },
+    {
+      "seq": 42,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "reservation-relocating",
+      "message": "预留 ca（摊位 c23）因 front 风况 exceed 转入迁移；保留实际承接 a@\"open-limit\" 于 lastHeld，收回途中即使断链也不把轨道全部空出",
+      "requestId": "ca",
+      "lastHeld": {
+        "type": "outdoor",
+        "canopyId": "a",
+        "rail": "r1",
+        "segment": "open-limit",
+        "actionId": null,
+        "sinceSeq": 25,
+        "reason": "weather-exceed"
+      }
+    },
+    {
+      "seq": 43,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "display-protected",
+      "message": "在营陈列 ca（摊位 c23）规模大/不可迁移（canMove=false）；其中途换场只可暂缓，其实际所在棚段继续保留，递补不得抢占",
+      "requestId": "ca"
+    },
+    {
+      "seq": 44,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "reservation-relocating",
+      "message": "预留 cb（摊位 c25）因 front 风况 exceed 转入迁移；保留实际承接 b@[60,62] 于 lastHeld，收回途中即使断链也不把轨道全部空出",
+      "requestId": "cb",
+      "lastHeld": {
+        "type": "outdoor",
+        "canopyId": "b",
+        "rail": "r1",
+        "segment": [
+          60,
+          62
+        ],
+        "actionId": "act-deploy-b-cb",
+        "sinceSeq": 35,
+        "reason": "weather-exceed"
+      }
+    },
+    {
+      "seq": 45,
+      "ts": "2026-12-04T03:09:27.242Z",
+      "code": "offer-indoor",
+      "message": "可迁移请求 cb 改提室内避雨点：需商户确认移动 + 场馆实际 admit + 容量",
+      "requestId": "cb"
+    },
+    {
+      "seq": 46,
+      "ts": "2026-12-04T03:09:27.245Z",
+      "code": "wire-acked",
+      "message": "控制器传输收讫 wire-act-retract-a-30-6464ade0 <- 动作 act-retract-a-30（仅传输收讫，不代表到位）",
+      "actionId": "act-retract-a-30",
+      "wireId": "wire-act-retract-a-30-6464ade0"
+    },
+    {
+      "seq": 47,
+      "ts": "2026-12-04T03:09:27.247Z",
+      "code": "wire-acked",
+      "message": "控制器传输收讫 wire-act-retract-b-30-c88cd540 <- 动作 act-retract-b-30（仅传输收讫，不代表到位）",
+      "actionId": "act-retract-b-30",
+      "wireId": "wire-act-retract-b-30-c88cd540"
+    },
+    {
+      "seq": 48,
+      "ts": "2026-12-04T03:09:27.555Z",
+      "code": "stroke-report",
+      "message": "新棚 b 行程报告 [40,42]（p-b-retract-1，关联 act-retract-b-30，阶段 retracted）",
+      "eventId": "p-b-retract-1",
+      "actionId": "act-retract-b-30",
+      "span": [
+        40,
+        42
+      ],
+      "phase": "retracted"
+    },
+    {
+      "seq": 49,
+      "ts": "2026-12-04T03:09:29.254Z",
+      "code": "feed-link-down",
+      "message": "来件链路丢失：positions（读取 positions 来件失败: fetch failed）；保留全部既有承接与预留，不清空轨道",
+      "stream": "positions",
+      "up": false,
+      "detail": "读取 positions 来件失败: fetch failed"
+    },
+    {
+      "seq": 50,
+      "ts": "2026-12-04T03:09:29.254Z",
+      "code": "checkpoint",
+      "message": "检查点 controller-link-down",
+      "checkpoint": "controller-link-down"
+    },
+    {
+      "seq": 51,
+      "ts": "2026-12-04T03:09:30.805Z",
+      "code": "patrol-position-unknown",
+      "message": "棚 a 收回仅有巡查停稳确认（walk-3）而无限位/行程回执；位置记未知，不再算作真实到达可用位",
+      "eventId": "walk-3",
+      "actionId": "act-retract-a-30"
+    },
+    {
+      "seq": 52,
+      "ts": "2026-12-04T03:09:30.805Z",
+      "code": "patrol-confirmed",
+      "message": "巡查岗 guard-7 确认装置 a 实物停稳（walk-3），匹配原动作 act-retract-a-30（仅解除 a）",
+      "eventId": "walk-3",
+      "kind": "stopped",
+      "unit": "a",
+      "rail": "r1",
+      "at": 33,
+      "actionId": "act-retract-a-30",
+      "seenBy": "guard-7",
+      "note": "控制器断链期间现场确认旧棚a实物停稳（a下为ca的大陈列）"
+    },
+    {
+      "seq": 53,
+      "ts": "2026-12-04T03:09:30.805Z",
+      "code": "display-deferred",
+      "message": "在营陈列 ca（摊位 c23，棚 a）的安全收回已闭合；因其陈列过大不可中途换场，换场请求暂缓，a 的实际承接归属继续保留，递补不得占用",
+      "requestId": "ca",
+      "canopyId": "a",
+      "actionId": "act-retract-a-30"
+    },
+    {
+      "seq": 54,
+      "ts": "2026-12-04T03:09:30.805Z",
+      "code": "checkpoint",
+      "message": "检查点 protected-display-deferred",
+      "checkpoint": "protected-display-deferred"
+    },
+    {
+      "seq": 55,
+      "ts": "2026-12-04T03:09:31.265Z",
+      "code": "weather-assessed",
+      "message": "新风况时段 at=34：front=unknown；rear=safe(峰值4/限10 可信来源wx3)",
+      "at": 34,
+      "sectors": {
+        "front": {
+          "sector": "front",
+          "status": "unknown",
+          "representative": null,
+          "limit": 10,
+          "sources": [],
+          "reason": "no-credible-reading",
+          "segmentAt": 34
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 4,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 30
+        }
+      },
+      "changes": [
+        {
+          "sector": "front",
+          "status": "unknown",
+          "representative": null,
+          "limit": 10,
+          "sources": [],
+          "reason": "no-credible-reading",
+          "segmentAt": 34,
+          "changed": true
+        },
+        {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 4,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 30,
+          "changed": false
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "ts": "2026-12-04T03:09:31.725Z",
+      "code": "receipt-rejected",
+      "message": "回执被拒绝匹配（walk-4 @walkthrough）：unit-mismatch: 巡查看到 b，但原动作 act-retract-a-30 属于 a；不改变任何装置状态",
+      "eventId": "walk-4",
+      "reason": "unit-mismatch: 巡查看到 b，但原动作 act-retract-a-30 属于 a",
+      "stream": "walkthrough"
+    },
+    {
+      "seq": 57,
+      "ts": "2026-12-04T03:09:33.726Z",
+      "code": "merchant-confirmed",
+      "message": "商户 merchant-c25 已确认移动至 indoor（desk-cb-indoor-ok）",
+      "requestId": "cb",
+      "destination": "indoor",
+      "eventId": "desk-cb-indoor-ok"
+    },
+    {
+      "seq": 58,
+      "ts": "2026-12-04T03:09:35.267Z",
+      "code": "feed-link-up",
+      "message": "来件链路恢复：positions",
+      "stream": "positions",
+      "up": true,
+      "detail": "轮询恢复"
+    },
+    {
+      "seq": 59,
+      "ts": "2026-12-04T03:09:35.267Z",
+      "code": "checkpoint",
+      "message": "检查点 controller-link-restored",
+      "checkpoint": "controller-link-restored"
+    },
+    {
+      "seq": 60,
+      "ts": "2026-12-04T03:09:35.268Z",
+      "code": "indoor-admit",
+      "message": "室内避雨点实际 admit：摊位 c25 / 请求 cb，1 单元（adm-cb）；容量以实际 admit 计",
+      "eventId": "adm-cb",
+      "requestId": "cb",
+      "units": 1,
+      "occupancy": 2
+    },
+    {
+      "seq": 61,
+      "ts": "2026-12-04T03:09:35.268Z",
+      "code": "reservation-committed",
+      "message": "★ 预留提交 cb（摊位 c25）-> 室内点（实际占用 2/2）；三方面依据齐备 —— 本地动作：场馆实际 admit adm-cb（实物到达室内点）；商户确认：商户确认 desk-cb-indoor-ok；新馆/轨位：室内容量 2/2（实际 admit 合计 2）",
+      "requestId": "cb",
+      "phase": "indoor",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 2,
+        "admitEventId": "adm-cb",
+        "sinceSeq": 60
+      },
+      "bases": {
+        "localAction": {
+          "ok": true,
+          "detail": "场馆实际 admit adm-cb（实物到达室内点）",
+          "evidenceIds": [
+            "adm-cb"
+          ]
+        },
+        "merchant": {
+          "ok": true,
+          "detail": "商户确认 desk-cb-indoor-ok",
+          "evidenceIds": [
+            "desk-cb-indoor-ok"
+          ]
+        },
+        "venue": {
+          "ok": true,
+          "detail": "室内容量 2/2（实际 admit 合计 2）"
+        },
+        "evaluatedAt": 60
+      }
+    },
+    {
+      "seq": 62,
+      "ts": "2026-12-04T03:09:35.268Z",
+      "code": "checkpoint",
+      "message": "检查点 commit-cb",
+      "checkpoint": "commit-cb"
+    },
+    {
+      "seq": 63,
+      "ts": "2026-12-04T03:09:36.194Z",
+      "code": "controller-link-status",
+      "message": "棚 a 控制器链路状态：link-restored（p-a-link-back）",
+      "eventId": "p-a-link-back",
+      "unit": "a"
+    },
+    {
+      "seq": 64,
+      "ts": "2026-12-04T03:09:36.195Z",
+      "code": "desk-intake",
+      "message": "营业来件登记：ce（request，摊位 c24，棚 a，1 单元，可迁移=true）",
+      "requestId": "ce",
+      "kind": "request",
+      "stall": "c24",
+      "cover": "a",
+      "canMove": true
+    },
+    {
+      "seq": 65,
+      "ts": "2026-12-04T03:09:36.195Z",
+      "code": "waiting-weather",
+      "message": "请求 ce 指定棚 a 暂不可展开：weather-unknown；保留室外意图，按新可信风况再分配（不凭后台命令提前承接）",
+      "requestId": "ce",
+      "reason": "weather-unknown"
+    },
+    {
+      "seq": 66,
+      "ts": "2026-12-04T03:09:38.184Z",
+      "code": "weather-assessed",
+      "message": "新风况时段 at=45：front=safe(峰值6/限10 可信来源wx2)；rear=safe(峰值3/限10 可信来源wx3)",
+      "at": 45,
+      "sectors": {
+        "front": {
+          "sector": "front",
+          "status": "safe",
+          "representative": 6,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 45
+        },
+        "rear": {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 45
+        }
+      },
+      "changes": [
+        {
+          "sector": "front",
+          "status": "safe",
+          "representative": 6,
+          "limit": 10,
+          "sources": [
+            "wx2"
+          ],
+          "used": [
+            "wx2"
+          ],
+          "excluded": [
+            {
+              "id": "wx1",
+              "peak": 6,
+              "usable": false
+            }
+          ],
+          "segmentAt": 45,
+          "changed": true
+        },
+        {
+          "sector": "rear",
+          "status": "safe",
+          "representative": 3,
+          "limit": 10,
+          "sources": [
+            "wx3"
+          ],
+          "used": [
+            "wx3"
+          ],
+          "excluded": [],
+          "segmentAt": 45,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "ts": "2026-12-04T03:09:38.184Z",
+      "code": "reservation-deferred",
+      "message": "请求 ce 想要棚 a，但该棚由 ca 的实际陈列承接（\"open-limit\"）；在营大陈列不可中途换场，递补暂缓，不抢占其实际位置",
+      "requestId": "ce",
+      "blockedBy": {
+        "canopyId": "a",
+        "heldBy": "ca",
+        "segment": "open-limit"
+      }
+    },
+    {
+      "seq": 68,
+      "ts": "2026-12-04T03:09:38.184Z",
+      "code": "checkpoint",
+      "message": "检查点 waitlist-blocked",
+      "checkpoint": "waitlist-blocked"
+    },
+    {
+      "seq": 69,
+      "ts": "2026-12-04T03:09:39.265Z",
+      "code": "patrol-confirmed",
+      "message": "巡查岗 guard-8 确认装置 b 已收回停稳（walk-5），匹配原动作 act-retract-b-30（仅解除 b）",
+      "eventId": "walk-5",
+      "kind": "retract-complete",
+      "unit": "b",
+      "rail": "r1",
+      "at": 46,
+      "actionId": "act-retract-b-30",
+      "seenBy": "guard-8",
+      "note": "新风况后巡查确认b收回结束"
+    },
+    {
+      "seq": 70,
+      "ts": "2026-12-04T03:09:39.265Z",
+      "code": "recovery-ready",
+      "message": "安全恢复：轨 r1 新风况 at=45 全部 safe，收回动作均有实物/匹配巡查证据，且有新风况后的新巡查收回结束确认；该轨可恢复营业",
+      "rail": "r1",
+      "ready": true,
+      "allRetractActionsDone": true,
+      "allSafeWeather": true,
+      "newPatrolRetractEnd": true,
+      "weatherAt": 45,
+      "actions": [
+        {
+          "actionId": "act-retract-a-30",
+          "unit": "a",
+          "status": "patrol-confirmed",
+          "physical": null,
+          "patrol": [
+            "walk-3"
+          ]
+        },
+        {
+          "actionId": "act-retract-b-30",
+          "unit": "b",
+          "status": "complete",
+          "physical": "p-b-retract-1",
+          "patrol": [
+            "walk-5"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 71,
+      "ts": "2026-12-04T03:09:39.265Z",
+      "code": "checkpoint",
+      "message": "检查点 recovery-ready",
+      "checkpoint": "recovery-ready"
+    }
+  ],
+  "operableNow": [
+    {
+      "id": "c",
+      "rail": "r2",
+      "sector": "rear",
+      "resolution": "limits",
+      "segment": "open-limit"
+    }
+  ],
+  "activeOperating": [
+    {
+      "id": "cb",
+      "stall": "c25",
+      "status": "indoor-admitted",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 2,
+        "admitEventId": "adm-cb",
+        "sinceSeq": 60
+      }
+    },
+    {
+      "id": "cc",
+      "stall": "c31",
+      "status": "indoor-admitted",
+      "placement": {
+        "type": "indoor",
+        "capacity": 2,
+        "occupancy": 1,
+        "admitEventId": "adm-cc",
+        "sinceSeq": 29
+      }
+    },
+    {
+      "id": "cd",
+      "stall": "c27",
+      "status": "operating",
+      "placement": {
+        "type": "outdoor",
+        "canopyId": "c",
+        "rail": "r2",
+        "segment": "open-limit",
+        "actionId": "act-deploy-c-cd",
+        "sinceSeq": 32
+      }
+    }
+  ]
+}

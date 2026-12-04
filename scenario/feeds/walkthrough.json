@@ -1,0 +1,18 @@
+{
+  "walkthrough": [
+    {
+      "id": "walk-1",
+      "kind": "isolated",
+      "unit": "a",
+      "rail": "r1",
+      "at": 11
+    },
+    {
+      "id": "walk-2",
+      "kind": "parked",
+      "unit": "a",
+      "rail": "r1",
+      "at": 14
+    }
+  ]
+}

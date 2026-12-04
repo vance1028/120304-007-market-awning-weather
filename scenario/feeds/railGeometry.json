@@ -1,0 +1,15 @@
+{
+  "railGeometry": [
+    {
+      "rail": "r1",
+      "exchange": [
+        45,
+        60
+      ]
+    },
+    {
+      "rail": "r2",
+      "exchange": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "meteo": [
+    {
+      "id": "wx1",
+      "covers": [
+        "front"
+      ],
+      "peak": 6,
+      "usable": false,
+      "at": 9
+    },
+    {
+      "id": "wx2",
+      "covers": [
+        "front"
+      ],
+      "peak": 15,
+      "usable": true,
+      "at": 9
+    },
+    {
+      "id": "wx3",
+      "covers": [
+        "rear"
+      ],
+      "peak": 3,
+      "usable": true,
+      "at": 9
+    }
+  ]
+}

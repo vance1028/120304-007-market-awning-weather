@@ -1,0 +1,29 @@
+{
+  "positions": [
+    {
+      "id": "z1",
+      "unit": "a",
+      "boot": "old",
+      "at": 9,
+      "kind": "ack-retract"
+    },
+    {
+      "id": "z2",
+      "unit": "b",
+      "boot": "b1",
+      "at": 10,
+      "kind": "stroke",
+      "span": [
+        40,
+        62
+      ]
+    },
+    {
+      "id": "z3",
+      "unit": "a",
+      "boot": "old",
+      "at": 12,
+      "kind": "end-closed"
+    }
+  ]
+}

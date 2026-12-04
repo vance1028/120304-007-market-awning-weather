@@ -1,0 +1,22 @@
+{
+  "canopies": [
+    {
+      "id": "a",
+      "rail": "r1",
+      "resolution": "limits",
+      "sector": "front"
+    },
+    {
+      "id": "b",
+      "rail": "r1",
+      "resolution": "stroke",
+      "sector": "front"
+    },
+    {
+      "id": "c",
+      "rail": "r2",
+      "resolution": "limits",
+      "sector": "rear"
+    }
+  ]
+}
